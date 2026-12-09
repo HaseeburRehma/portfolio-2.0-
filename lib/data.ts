@@ -84,8 +84,7 @@ export const PROJECTS: IProject[] = [
     role: `Author<br/>
     - Turned the Python studies into TypeScript and checked with automated tests that the site gives the same numbers as each study.<br/>
     - Heavy calculations run in a Web Worker, so a 12 MB file of half a million readings loads in under 2 seconds without freezing the page.<br/>
-    - Strict content security policy, no uploads or tracking, saved solar entries kept only in the browser, phone layout with a bottom tab bar.<br/>
-    - Built with an AI coding assistant (Claude Code); I reviewed and tested every change.`,
+    - Strict content security policy, no uploads or tracking, saved solar entries kept only in the browser, phone layout with a bottom tab bar.`,
   },
   {
     title: 'RLS Benchmark',
