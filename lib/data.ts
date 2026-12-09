@@ -70,6 +70,24 @@ export const PROJECTS: IProject[] = [
     - Zod-validated lead webhook, role-based areas for admins and partners, transactional email with Resend.`,
   },
   {
+    title: 'Energy Tools',
+    slug: 'energy-tools',
+    category: 'Web app · open data',
+    techStack: ['Next.js', 'React', 'TypeScript', 'Web Workers', 'Vitest', 'Vercel'],
+    thumbnail: '/projects/v2/energy-tools/thumb.webp',
+    longThumbnail: '/projects/v2/energy-tools/1.webp',
+    images: ['/projects/v2/energy-tools/1.webp', '/projects/v2/energy-tools/2.webp', '/projects/v2/energy-tools/3.webp'],
+    sourceCode: 'https://github.com/HaseeburRehma/energy-tools',
+    liveUrl: 'https://energy-tools-pied.vercel.app',
+    year: 2026,
+    description: `Three free browser tools built from my three energy studies. <b>Household</b>: open a smart-meter export and see each day's expected use, its normal range and the unusual days, in kWh and money. <b>Solar + battery</b>: pick one of 352 Rawalpindi feeders or tap the outage hours, enter 12 bills and compare a UPS, solar and solar with a battery on cover, bill and payback, in English or Urdu. <b>Meter check</b>: find frozen readings, spikes and hours far from normal in hourly building data, each with a plain reason. Every calculation runs on the user's own device, so no file is uploaded.`,
+    role: `Author<br/>
+    - Turned the Python studies into TypeScript and checked with automated tests that the site gives the same numbers as each study.<br/>
+    - Heavy calculations run in a Web Worker, so a 12 MB file of half a million readings loads in under 2 seconds without freezing the page.<br/>
+    - Strict content security policy, no uploads or tracking, saved solar entries kept only in the browser, phone layout with a bottom tab bar.<br/>
+    - Built with an AI coding assistant (Claude Code); I reviewed and tested every change.`,
+  },
+  {
     title: 'RLS Benchmark',
     slug: 'postgres-rls-benchmark',
     category: 'Open source research',
