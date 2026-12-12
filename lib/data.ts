@@ -260,12 +260,12 @@ export const MY_EXPERIENCE = [
   {
     title: 'Web Developer',
     company: 'ALEV Digital',
-    duration: 'Dec 2024 - Jan 2026',
+    duration: 'Jan 2025 - Jan 2026',
   },
   {
     title: 'Web Application Developer',
     company: 'ENCS Networks',
-    duration: 'Sep 2023 - Dec 2024',
+    duration: 'Mar 2024 - Dec 2024',
   },
   {
     title: 'Software Engineer Intern',
