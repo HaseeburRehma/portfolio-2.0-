@@ -253,7 +253,7 @@ export const PROJECTS: IProject[] = [
 
 export const MY_EXPERIENCE = [
   {
-    title: 'Full-Stack Developer',
+    title: 'WordPress & Front-End Developer',
     company: 'Digital To Design',
     duration: 'Feb 2026 - Present',
   },
@@ -266,10 +266,5 @@ export const MY_EXPERIENCE = [
     title: 'Web Application Developer',
     company: 'ENCS Networks',
     duration: 'Sep 2023 - Dec 2024',
-  },
-  {
-    title: 'Software Engineer Intern',
-    company: 'MedoConnect',
-    duration: 'June 2023 - Dec 2023',
   },
 ];

@@ -133,7 +133,7 @@ const Banner = () => {
                             <p className="text-muted-foreground text-sm">Projects delivered</p>
                         </div>
                         <div>
-                            <h5 className="text-3xl sm:text-4xl font-anton text-primary mb-1.5">5</h5>
+                            <h5 className="text-3xl sm:text-4xl font-anton text-primary mb-1.5">4</h5>
                             <p className="text-muted-foreground text-sm">Apps on App Store &amp; Google Play</p>
                         </div>
                     </div>
