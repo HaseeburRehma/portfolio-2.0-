@@ -74,7 +74,7 @@ const AboutMe = () => {
                         <div className="text-lg text-muted-foreground max-w-[450px]">
                             <p className="slide-up-and-fade">
                                 I&apos;m a full-stack developer from Islamabad with
-                                2.5+ years of experience building web and mobile
+                                3+ years of experience building web and mobile
                                 apps for clients in Germany and the United
                                 States, mostly with Next.js, React Native,
                                 Node.js and PostgreSQL.

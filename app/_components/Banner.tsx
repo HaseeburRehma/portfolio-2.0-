@@ -125,7 +125,7 @@ const Banner = () => {
 
                     <div className="grid grid-cols-3 gap-6 mt-9 banner-slide-up-and-fade w-full border-t border-border pt-7">
                         <div>
-                            <h5 className="text-3xl sm:text-4xl font-anton text-primary mb-1.5">2.5+</h5>
+                            <h5 className="text-3xl sm:text-4xl font-anton text-primary mb-1.5">3+</h5>
                             <p className="text-muted-foreground text-sm">Years of experience</p>
                         </div>
                         <div>
