@@ -1,34 +1,28 @@
-'use client';
+import { Flower } from '@/components/icons';
 
-import { useGSAP } from '@gsap/react';
-import gsap from 'gsap';
-
-gsap.registerPlugin(useGSAP);
-
+// Three coloured bands cover the screen between pages and slide away on arrival.
+// The slide-away is plain CSS, so it also runs on the first load without waiting for scripts.
 export default function Template({ children }: { children: React.ReactNode }) {
-    useGSAP(() => {
-        const tl = gsap.timeline();
-
-        tl.to('.page-transition--inner', {
-            yPercent: 0,
-            duration: 0.2,
-        })
-            .to('.page-transition--inner', {
-                yPercent: -100,
-                duration: 0.2,
-            })
-            .to('.page-transition', {
-                yPercent: -100,
-            });
-    });
-
     return (
-        <div>
-            <div className="page-transition w-screen h-screen fixed top-0 left-0 bg-background-light z-[5]">
-                <div className="page-transition--inner w-screen h-screen fixed top-0 left-0 bg-primary z-[5] translate-y-full"></div>
+        <>
+            <div className="curtain" data-phase="reveal" aria-hidden="true">
+                <div className="curtain-bands">
+                    {[0, 1, 2].map((band) => (
+                        <div className="curtain-band" key={band}>
+                            <div className="curtain-type">
+                                {Array.from({ length: 6 }, (_, i) => (
+                                    <span key={i}>
+                                        Haseeb
+                                        <Flower fill="currentColor" />
+                                    </span>
+                                ))}
+                            </div>
+                        </div>
+                    ))}
+                </div>
             </div>
 
             {children}
-        </div>
+        </>
     );
 }

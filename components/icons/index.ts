@@ -1,1 +1,2 @@
-export { default as SectionFlower } from './SectionFlower';
+export { default as Flower } from './Flower';
+export { default as ArrowUpRight } from './ArrowUpRight';

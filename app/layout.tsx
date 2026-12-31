@@ -1,16 +1,14 @@
 import type { Metadata } from 'next';
-import { Anton, Roboto_Flex } from 'next/font/google';
+import { Anton, Geist, Geist_Mono } from 'next/font/google';
 import { ReactLenis } from 'lenis/react';
 
 import 'lenis/dist/lenis.css';
 import './globals.css';
 import Footer from '@/components/Footer';
-import ScrollProgressIndicator from '@/components/ScrollProgressIndicator';
-import ParticleBackground from '@/components/ParticleBackground';
 import Navbar from '@/components/Navbar';
+import ContactDialog from '@/components/ContactDialog';
 import CustomCursor from '@/components/CustomCursor';
-import Preloader from '../components/Preloader';
-import StickyEmail from './_components/StickyEmail';
+import SiteMotion from '@/components/SiteMotion';
 
 const antonFont = Anton({
     weight: '400',
@@ -19,12 +17,15 @@ const antonFont = Anton({
     variable: '--font-anton',
 });
 
-// Variable font (all weights): Google now serves fixed-weight Roboto Flex from a URL
-// format that Next 15.2's font loader can't parse, which broke `next build`.
-const robotoFlex = Roboto_Flex({
-    style: 'normal',
+// Variable fonts (all weights in one file).
+const geist = Geist({
     subsets: ['latin'],
-    variable: '--font-roboto-flex',
+    variable: '--font-geist',
+});
+
+const geistMono = Geist_Mono({
+    subsets: ['latin'],
+    variable: '--font-geist-mono',
 });
 
 export const metadata: Metadata = {
@@ -38,12 +39,22 @@ export default function RootLayout({
     children: React.ReactNode;
 }>) {
     return (
-        <html lang="en" className="bg-[#090909]">
-
-
+        <html lang="en">
             <body
-                className={`${antonFont.variable} ${robotoFlex.variable} antialiased`}
+                className={`${antonFont.variable} ${geist.variable} ${geistMono.variable} antialiased`}
             >
+                {/* wave shapes used as section edges */}
+                <svg width="0" height="0" className="absolute" aria-hidden="true">
+                    <defs>
+                        <clipPath id="wave" clipPathUnits="objectBoundingBox">
+                            <path d="M0,1 V0.42 C0.16,0.02 0.3,0.95 0.52,0.8 C0.72,0.66 0.84,0.05 1,0.36 V1 Z" />
+                        </clipPath>
+                        <clipPath id="wave-flip" clipPathUnits="objectBoundingBox">
+                            <path d="M0,0 V0.58 C0.16,0.98 0.3,0.05 0.52,0.2 C0.72,0.34 0.84,0.95 1,0.64 V0 Z" />
+                        </clipPath>
+                    </defs>
+                </svg>
+
                 <ReactLenis
                     root
                     options={{
@@ -51,16 +62,13 @@ export default function RootLayout({
                         duration: 1.4,
                     }}
                 >
-
                     <Navbar />
                     <main>{children}</main>
                     <Footer />
 
+                    <ContactDialog />
                     <CustomCursor />
-                    <Preloader />
-                    <ScrollProgressIndicator />
-                    <ParticleBackground />
-                    <StickyEmail />
+                    <SiteMotion />
                 </ReactLenis>
             </body>
         </html>

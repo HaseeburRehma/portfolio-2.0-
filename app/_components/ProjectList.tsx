@@ -1,15 +1,13 @@
 'use client';
-import SectionTitle from '@/components/SectionTitle';
 import { PROJECTS } from '@/lib/data';
 import { cn } from '@/lib/utils';
 import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/all';
 import Image from 'next/image';
 import React, { useRef, useState } from 'react';
 import Project from './Project';
 
-gsap.registerPlugin(ScrollTrigger, useGSAP);
+gsap.registerPlugin(useGSAP);
 
 const PREVIEW_W = 380; // px, desktop hover card width (16:10)
 const RIGHT_GAP = 150; // px kept free for the category / year column
@@ -56,88 +54,78 @@ const ProjectList = () => {
         { scope: containerRef },
     );
 
-    // Section entrance
-    useGSAP(
-        () => {
-            gsap.from(containerRef.current, {
-                y: 120,
-                opacity: 0,
-                scrollTrigger: {
-                    trigger: containerRef.current,
-                    start: 'top bottom',
-                    end: 'top 75%',
-                    scrub: 1,
-                },
-            });
-        },
-        { scope: containerRef },
-    );
-
     const activeProject = PROJECTS.find((p) => p.slug === active);
 
     return (
-        <section className="pb-section" id="selected-projects">
-            <div className="container">
-                <SectionTitle title="SELECTED PROJECTS" />
+        <section className="work" id="selected-projects" aria-labelledby="work-title">
+            <h2 id="work-title" className="display title-reveal">
+                Selected
+                <br />
+                projects
+            </h2>
 
+            <div
+                className="group/projects relative"
+                ref={containerRef}
+                onMouseLeave={() => setActive(null)}
+            >
+                {/* Desktop hover preview */}
                 <div
-                    className="group/projects relative"
-                    ref={containerRef}
-                    onMouseLeave={() => setActive(null)}
+                    ref={previewRef}
+                    aria-hidden="true"
+                    className={cn(
+                        'max-md:hidden pointer-events-none absolute left-0 top-0 z-20 transition-opacity duration-300 ease-out',
+                        active && isDesktop ? 'opacity-100' : 'opacity-0',
+                    )}
+                    style={{ width: PREVIEW_W }}
                 >
-                    {/* Desktop hover preview */}
                     <div
-                        ref={previewRef}
-                        aria-hidden="true"
                         className={cn(
-                            'max-md:hidden pointer-events-none absolute left-0 top-0 z-20 transition-opacity duration-300 ease-out',
-                            active && isDesktop ? 'opacity-100' : 'opacity-0',
+                            'work-thumb transition-transform duration-500 ease-out',
+                            active && isDesktop ? 'scale-100 -rotate-3' : 'scale-90 rotate-0',
                         )}
-                        style={{ width: PREVIEW_W }}
                     >
-                        <div
-                            className={cn(
-                                'relative aspect-[16/10] overflow-hidden rounded-2xl border border-white/10 bg-background-light shadow-[0_40px_90px_-25px_rgba(0,0,0,0.95)] ring-1 ring-primary/10 transition-transform duration-500 ease-out',
-                                active && isDesktop ? 'scale-100' : 'scale-90',
-                            )}
-                        >
-                            {PROJECTS.map((project) => (
-                                <Image
-                                    key={project.slug}
-                                    src={project.thumbnail}
-                                    alt=""
-                                    fill
-                                    sizes={`${PREVIEW_W}px`}
-                                    className={cn(
-                                        'object-cover object-top transition-all duration-500 ease-out',
-                                        project.slug === active
-                                            ? 'opacity-100 scale-100'
-                                            : 'opacity-0 scale-[1.06]',
-                                    )}
-                                />
-                            ))}
-                            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/0 to-black/0" />
-                            {activeProject && (
-                                <div className="absolute inset-x-4 bottom-3 flex items-center justify-between text-xs">
-                                    <span className="rounded-full bg-black/60 backdrop-blur px-2.5 py-1 text-foreground">
-                                        {activeProject.category}
-                                    </span>
-                                    <span className="text-white/80">{activeProject.year}</span>
-                                </div>
-                            )}
-                        </div>
-                    </div>
-
-                    <div className="flex flex-col max-md:gap-12">
-                        {PROJECTS.map((project, index) => (
-                            <Project
-                                index={index}
-                                project={project}
-                                onMouseEnter={setActive}
+                        {/* One tall image per project. The hovered one rides from the top of the
+                            page to the bottom and back for as long as the pointer stays. */}
+                        {PROJECTS.map((project) => (
+                            <Image
                                 key={project.slug}
+                                src={project.longThumbnail}
+                                alt=""
+                                width={900}
+                                height={Math.round(562.5 * project.frames)}
+                                sizes={`${PREVIEW_W}px`}
+                                style={{ '--frames': project.frames } as React.CSSProperties}
+                                className={cn(
+                                    'page transition-opacity duration-500 ease-out',
+                                    project.slug === active
+                                        ? 'opacity-100 is-playing'
+                                        : 'opacity-0',
+                                )}
                             />
                         ))}
+                        {activeProject && (
+                            <div className="absolute inset-x-3 bottom-3 flex items-center justify-between text-xs font-bold">
+                                <span className="rounded-full bg-acid px-2.5 py-1 text-ink">
+                                    {activeProject.category}
+                                </span>
+                                <span className="rounded-full bg-ink px-2.5 py-1 text-lavender">
+                                    {activeProject.year}
+                                </span>
+                            </div>
+                        )}
                     </div>
+                </div>
+
+                <div className="flex flex-col max-md:gap-14">
+                    {PROJECTS.map((project, index) => (
+                        <Project
+                            index={index}
+                            project={project}
+                            onMouseEnter={setActive}
+                            key={project.slug}
+                        />
+                    ))}
                 </div>
             </div>
         </section>

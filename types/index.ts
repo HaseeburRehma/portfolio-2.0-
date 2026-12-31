@@ -3,18 +3,6 @@ export type Next_Page_Url = string;
 // | __next_route_internal_types__.StaticRoutes
 // | __next_route_internal_types__.DynamicRoutes;
 
-export type Variant =
-    | 'primary'
-    | 'secondary'
-    | 'success'
-    | 'warning'
-    | 'danger'
-    | 'info'
-    | 'light'
-    | 'dark'
-    | 'link'
-    | 'no-color';
-
 export interface IProject {
     title: string;
     year: number;
@@ -23,6 +11,7 @@ export interface IProject {
     techStack: string[];
     thumbnail: string;
     longThumbnail: string;
+    frames: number;
     images: string[];
     slug: string;
     category?: string;

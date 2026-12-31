@@ -44,6 +44,11 @@ export default {
                     DEFAULT: 'hsl(var(--destructive))',
                     foreground: 'hsl(var(--destructive-foreground))',
                 },
+                ink: 'var(--ink)',
+                lavender: 'var(--lavender)',
+                acid: 'var(--acid)',
+                candy: 'var(--candy)',
+                ultra: 'var(--ultra)',
                 border: 'hsl(var(--border))',
                 input: 'hsl(var(--input))',
                 ring: 'hsl(var(--ring))',
@@ -62,7 +67,8 @@ export default {
             },
             fontFamily: {
                 anton: ['var(--font-anton)'],
-                'roboto-flex': ['var(--font-roboto-flex)'],
+                geist: ['var(--font-geist)'],
+                'geist-mono': ['var(--font-geist-mono)'],
             },
             padding: {
                 section: '250px',
