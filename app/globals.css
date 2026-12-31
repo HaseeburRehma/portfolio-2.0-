@@ -130,8 +130,8 @@
 .site-header nav > a { display: inline-flex; align-items: center; height: 100%; }
 .site-header nav > button { display: none; }
 .nav-brand { gap: 0.4em; font-size: 0.95em; font-weight: 800; line-height: 0.95; letter-spacing: -0.035em; text-align: left; }
-.nav-brand i { display: grid; place-items: center; width: 2.4em; aspect-ratio: 1; border-radius: 50%; background: var(--acid); color: var(--ink); font: 900 1.05em/1 var(--font-geist); font-style: normal; transition: rotate 0.35s, scale 0.35s; }
-.nav-brand:is(:hover, :focus-visible) i { rotate: -14deg; scale: 1.12; }
+.nav-brand svg { width: 2.4em; height: 2.4em; transition: rotate 0.35s, scale 0.35s; }
+.nav-brand:is(:hover, :focus-visible) svg { rotate: -14deg; scale: 1.12; }
 .nav-roll { display: block; overflow: hidden; height: 1.35em; line-height: 1.35; text-transform: lowercase; }
 .nav-roll span { display: block; }
 .nav-roll > span { transition: transform 0.4s var(--ease-nav); }

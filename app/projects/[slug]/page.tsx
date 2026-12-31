@@ -1,6 +1,8 @@
 import { notFound } from 'next/navigation';
 import ProjectDetails from './_components/ProjectDetails';
+import JsonLd from '@/components/JsonLd';
 import { PROJECTS } from '@/lib/data';
+import { plainText, projectSchema, shorten } from '@/lib/seo';
 import { Metadata } from 'next';
 
 export const generateStaticParams = async () => {
@@ -11,16 +13,30 @@ export const generateMetadata = async ({
     params,
 }: {
     params: Promise<{ slug: string }>;
-}) => {
+}): Promise<Metadata> => {
     const { slug } = await params;
     const project = PROJECTS.find((project) => project.slug === slug);
+    if (!project) return {};
+
+    const title = `${project.title}: ${project.category ?? 'project'} with ${project.techStack
+        .slice(0, 3)
+        .join(', ')}`;
+    const description = shorten(plainText(project.description));
+    const path = `/projects/${project.slug}`;
 
     return {
-        title: `${project?.title} - ${project?.techStack
-            .slice(0, 3)
-            .join(', ')}`,
-        description: project?.description,
-    } as Metadata;
+        title,
+        description,
+        alternates: { canonical: path },
+        openGraph: {
+            type: 'article',
+            url: path,
+            title,
+            description,
+            images: [{ url: project.thumbnail, width: 1280, height: 800, alt: `${project.title} screenshot` }],
+        },
+        twitter: { card: 'summary_large_image', title, description, images: [project.thumbnail] },
+    };
 };
 
 const Page = async ({ params }: { params: Promise<{ slug: string }> }) => {
@@ -32,7 +48,12 @@ const Page = async ({ params }: { params: Promise<{ slug: string }> }) => {
         return notFound();
     }
 
-    return <ProjectDetails project={project} />;
+    return (
+        <>
+            <JsonLd data={projectSchema(project)} />
+            <ProjectDetails project={project} />
+        </>
+    );
 };
 
 export default Page;

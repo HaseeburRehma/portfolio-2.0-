@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useLenis } from 'lenis/react';
 import { openContact } from '@/lib/contact';
 import ContactButton from './ContactButton';
-import { ArrowUpRight } from './icons';
+import { ArrowUpRight, Logo } from './icons';
 
 const MENU_LINKS = [
     { name: 'About', url: '/#about-me' },
@@ -54,7 +54,7 @@ const Navbar = () => {
                         </span>
                     </button>
                     <Link href="/" className="nav-brand" aria-label="Haseeb Ur Rehman, home">
-                        <i aria-hidden="true">H</i>
+                        <Logo />
                         <span>
                             Haseeb
                             <br />

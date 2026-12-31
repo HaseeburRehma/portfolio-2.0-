@@ -5,6 +5,7 @@ import { ReactLenis } from 'lenis/react';
 import 'lenis/dist/lenis.css';
 import './globals.css';
 import Footer from '@/components/Footer';
+import { GENERAL_INFO } from '@/lib/data';
 import Navbar from '@/components/Navbar';
 import ContactDialog from '@/components/ContactDialog';
 import CustomCursor from '@/components/CustomCursor';
@@ -28,9 +29,38 @@ const geistMono = Geist_Mono({
     variable: '--font-geist-mono',
 });
 
+const description =
+    'Haseeb Ur Rehman is a full-stack developer in Islamabad, Pakistan. He builds websites, web apps and mobile apps with Next.js, React, React Native, Node.js and PostgreSQL.';
+
 export const metadata: Metadata = {
-    title: 'Haseeb Ur Rehman · Full-Stack Developer',
-    description: 'Full-stack developer from Islamabad building web and mobile products with Next.js, React Native, Node.js and PostgreSQL.',
+    metadataBase: new URL(GENERAL_INFO.siteUrl),
+    title: {
+        default: 'Haseeb Ur Rehman | Full-Stack Developer (Next.js, React Native)',
+        template: '%s | Haseeb Ur Rehman',
+    },
+    description,
+    applicationName: GENERAL_INFO.name,
+    authors: [{ name: GENERAL_INFO.name, url: GENERAL_INFO.siteUrl }],
+    creator: GENERAL_INFO.name,
+    alternates: { canonical: '/' },
+    openGraph: {
+        type: 'website',
+        url: '/',
+        siteName: GENERAL_INFO.name,
+        title: 'Haseeb Ur Rehman | Full-Stack Developer',
+        description,
+        locale: 'en_US',
+    },
+    twitter: {
+        card: 'summary_large_image',
+        title: 'Haseeb Ur Rehman | Full-Stack Developer',
+        description,
+    },
+    robots: {
+        index: true,
+        follow: true,
+        googleBot: { 'max-image-preview': 'large', 'max-snippet': -1 },
+    },
 };
 
 export default function RootLayout({
