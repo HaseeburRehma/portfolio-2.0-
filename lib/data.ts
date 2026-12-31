@@ -2,7 +2,7 @@ import { IProject } from '@/types';
 
 export const GENERAL_INFO = {
   // The address search engines should treat as the real one. Change it here when the domain changes.
-  siteUrl: 'https://portfolio-2-0-fvpx.vercel.app',
+  siteUrl: 'https://haseeb-ur-rehman-dev.vercel.app',
   name: 'Haseeb Ur Rehman',
   role: 'Full-Stack Developer',
   email: 'jhaseeb718@gmail.com',
