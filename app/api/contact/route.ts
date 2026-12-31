@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { NEEDS } from '@/lib/contact';
+import { contactHtml, contactText } from '@/lib/contact-email';
 import { GENERAL_INFO } from '@/lib/data';
 
 // Best-effort limit per address. Serverless instances do not share memory,
@@ -60,8 +61,9 @@ export async function POST(request: Request) {
             to: process.env.CONTACT_TO ?? GENERAL_INFO.email,
             reply_to: email,
             subject: `Portfolio: ${need || 'message'} from ${name}`,
-            // plain text only, so nothing a visitor types is ever rendered as HTML
-            text: `Name: ${name}\nEmail: ${email}\nNeeds: ${need || '-'}\n\n${message}`,
+            // designed version plus a plain one; visitor text is escaped in the HTML
+            html: contactHtml({ name, email, need, message }),
+            text: contactText({ name, email, need, message }),
         }),
     }).catch(() => null);
 

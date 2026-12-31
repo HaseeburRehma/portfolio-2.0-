@@ -3,31 +3,9 @@ import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/all';
 import { useRef, useState } from 'react';
+import { QUESTIONS } from '@/lib/data';
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
-
-const QUESTIONS = [
-    {
-        question: 'What do you build?',
-        answer: 'Websites, web apps and mobile apps, with Next.js, React Native, Node.js and PostgreSQL.',
-    },
-    {
-        question: 'Can you build all of it?',
-        answer: 'Yes. Database, API, screens, tests and the store release.',
-    },
-    {
-        question: 'Where are you based?',
-        answer: 'Islamabad, Pakistan. I work remotely with clients in Germany and the United States.',
-    },
-    {
-        question: 'How do you use AI?',
-        answer: 'Daily, for coding. I review every change before it ships.',
-    },
-    {
-        question: 'How do we start?',
-        answer: 'Send a short message through the form. It lands in my inbox.',
-    },
-];
 
 type Phase = 'waiting' | 'typing' | 'answer';
 

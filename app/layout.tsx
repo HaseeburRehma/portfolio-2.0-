@@ -7,6 +7,7 @@ import './globals.css';
 import Footer from '@/components/Footer';
 import { GENERAL_INFO } from '@/lib/data';
 import Navbar from '@/components/Navbar';
+import Analytics from '@/components/Analytics';
 import ContactDialog from '@/components/ContactDialog';
 import CustomCursor from '@/components/CustomCursor';
 import SiteMotion from '@/components/SiteMotion';
@@ -99,6 +100,7 @@ export default function RootLayout({
                     <ContactDialog />
                     <CustomCursor />
                     <SiteMotion />
+                    <Analytics />
                 </ReactLenis>
             </body>
         </html>

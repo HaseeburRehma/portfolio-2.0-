@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { Github, Linkedin, Mail } from 'lucide-react';
 import { GENERAL_INFO, SOCIAL_LINKS } from '@/lib/data';
+import ConsentLink from './ConsentLink';
 import ContactButton from './ContactButton';
 import Planner from './Planner';
 import { ArrowUpRight, Flower } from './icons';
@@ -96,6 +97,7 @@ const Footer = () => {
 
                 <div className="footer-base">
                     <span>© {new Date().getFullYear()} Haseeb Ur Rehman</span>
+                    <ConsentLink />
                     <span>Islamabad, Pakistan</span>
                 </div>
             </footer>

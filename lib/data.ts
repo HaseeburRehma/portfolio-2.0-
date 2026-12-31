@@ -284,3 +284,47 @@ export const MY_EXPERIENCE = [
     duration: 'Mar 2024 - Dec 2024',
   },
 ];
+
+// Shown as a chat on the home page and sent to search engines as FAQ data.
+export const QUESTIONS = [
+  {
+    question: 'What do you build?',
+    answer: 'Websites, web apps and mobile apps, with Next.js, React Native, Node.js and PostgreSQL.',
+  },
+  {
+    question: 'Can you build all of it?',
+    answer: 'Yes. Database, API, screens, tests and the store release.',
+  },
+  {
+    question: 'Can you work from my Figma file?',
+    answer: 'Yes. I turn Figma designs into responsive pages, phone layout first.',
+  },
+  {
+    question: 'One app for iPhone and Android?',
+    answer: 'Yes. One React Native codebase, released on the App Store and Google Play.',
+  },
+  {
+    question: 'My site or app is slow. Can you fix it?',
+    answer: 'Yes. I measure first, then fix the query, image or script that causes it.',
+  },
+  {
+    question: 'How do you keep customer data apart?',
+    answer: 'Row-level security in PostgreSQL. The database itself refuses the wrong rows.',
+  },
+  {
+    question: 'Will Google find my site?',
+    answer: 'I set up titles, sitemap and structured data. Nobody can promise a rank.',
+  },
+  {
+    question: 'Can I see your code?',
+    answer: 'Yes. Most projects here link to GitHub.',
+  },
+  {
+    question: 'Where are you based?',
+    answer: 'Islamabad, Pakistan. I work remotely with clients in Germany and the United States.',
+  },
+  {
+    question: 'How do we start?',
+    answer: 'Send a short message through the form. It lands in my inbox.',
+  },
+];

@@ -1,4 +1,4 @@
-import { GENERAL_INFO, MY_STACK, SOCIAL_LINKS } from './data';
+import { GENERAL_INFO, MY_STACK, QUESTIONS, SOCIAL_LINKS } from './data';
 import { IProject } from '@/types';
 
 // Project texts carry a little HTML; search results need plain text.
@@ -42,6 +42,15 @@ export const homeSchema = {
             '@id': `${GENERAL_INFO.siteUrl}/#profile`,
             url: GENERAL_INFO.siteUrl,
             mainEntity: { '@id': person['@id'] },
+        },
+        {
+            '@type': 'FAQPage',
+            '@id': `${GENERAL_INFO.siteUrl}/#faq`,
+            mainEntity: QUESTIONS.map((item) => ({
+                '@type': 'Question',
+                name: item.question,
+                acceptedAnswer: { '@type': 'Answer', text: item.answer },
+            })),
         },
     ],
 };

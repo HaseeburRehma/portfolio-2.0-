@@ -2,6 +2,7 @@
 import { FormEvent, useEffect, useId, useRef, useState } from 'react';
 import { useLenis } from 'lenis/react';
 import { GENERAL_INFO } from '@/lib/data';
+import { track } from '@/lib/analytics';
 import { NEEDS } from '@/lib/contact';
 import { ArrowUpRight } from './icons';
 
@@ -55,6 +56,7 @@ const ContactDialog = () => {
             if (!res.ok) throw new Error(String(res.status));
             setSentTo({ name: data.name, email: data.email });
             setStatus('sent');
+            track('generate_lead', { need: data.need });
             form.reset();
         } catch {
             // Keep what they wrote: offer the same message through their own mail app.
