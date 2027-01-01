@@ -14,6 +14,7 @@ export interface IProject {
     frames: number; // height of longThumbnail, in 1440 x 900 screens
     images: string[];
     slug: string;
+    tone: [string, string]; // card colour, taken from the project's own design, and the text on it
     line: string; // one short line for the project card
     category?: string;
     liveUrl?: string;

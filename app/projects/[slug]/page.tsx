@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation';
 import ProjectDetails from './_components/ProjectDetails';
 import JsonLd from '@/components/JsonLd';
-import { PROJECTS, toneOf } from '@/lib/data';
+import { PROJECTS } from '@/lib/data';
 import { plainText, projectSchema, shorten } from '@/lib/seo';
 import { Metadata } from 'next';
 
@@ -57,9 +57,7 @@ const Page = async ({ params }: { params: Promise<{ slug: string }> }) => {
             <ProjectDetails
                 key={slug}
                 project={project}
-                tone={toneOf(index)}
                 next={PROJECTS[nextIndex]}
-                nextTone={toneOf(nextIndex)}
             />
         </>
     );

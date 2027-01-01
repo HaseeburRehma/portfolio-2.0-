@@ -422,12 +422,6 @@ textarea.field { height: auto; min-height: 7.5rem; padding-block: 0.9rem; border
 .work-stack { display: grid; gap: 2.4vw; }
 .work-stack > li { height: var(--card-height); }
 @media (min-height: 540px) { .work-stack > li { position: sticky; top: var(--stack-top); } }
-.tone-acid { --tone: var(--acid); --on: var(--ink); }
-.tone-candy { --tone: var(--candy); --on: var(--ink); }
-.tone-ultra { --tone: var(--ultra); --on: #fff; }
-.tone-sun { --tone: var(--sun); --on: var(--ink); }
-.tone-cobalt { --tone: var(--cobalt); --on: #fff; }
-.tone-tang { --tone: var(--tang); --on: var(--ink); }
 /* one project: a coloured card with the page filling the rest of it */
 .work-card { display: flex; flex-direction: column; height: 100%; padding: 1.25vw 1.5vw 1.5vw; border-radius: 2vw; background: var(--tone); color: var(--on); box-shadow: 0 -0.6vw 2.6vw #14072f38; transform-origin: 50% 0; }
 .work-meta { display: flex; justify-content: space-between; gap: 1em; padding-bottom: 0.8em; border-bottom: 1px solid color-mix(in srgb, currentColor 40%, transparent); font-size: clamp(0.78rem, 0.9vw, 1.05rem); font-weight: 700; }

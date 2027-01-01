@@ -2,6 +2,7 @@
 import parse from 'html-react-parser';
 import TransitionLink from '@/components/TransitionLink';
 import { ArrowUpRight } from '@/components/icons';
+import { toneOf } from '@/lib/data';
 import { IProject } from '@/types';
 import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
@@ -12,9 +13,7 @@ import { CSSProperties, useRef } from 'react';
 
 interface Props {
     project: IProject;
-    tone: string;
     next: IProject;
-    nextTone: string;
 }
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
@@ -37,7 +36,7 @@ const titleSize = (title: string) =>
         '--max': title.length > 14 ? '24svh' : '46svh',
     }) as CSSProperties;
 
-const ProjectDetails = ({ project, tone, next, nextTone }: Props) => {
+const ProjectDetails = ({ project, next }: Props) => {
     const containerRef = useRef<HTMLDivElement>(null);
     const [role, ...work] = project.role.split(/<br\s*\/?>/).map((line) => line.trim().replace(/^- /, ''));
 
@@ -68,7 +67,7 @@ const ProjectDetails = ({ project, tone, next, nextTone }: Props) => {
 
     return (
         <article ref={containerRef}>
-            <header className={`detail-hero wave-bottom ${tone}`}>
+            <header className="detail-hero wave-bottom" style={toneOf(project)}>
                 <TransitionLink back href="/" className="detail-back group">
                     <ArrowLeft className="group-hover:-translate-x-1 transition-transform duration-300" />
                     All projects
@@ -146,7 +145,7 @@ const ProjectDetails = ({ project, tone, next, nextTone }: Props) => {
                     </div>
                 </div>
 
-                <TransitionLink href={`/projects/${next.slug}`} className={`detail-next ${nextTone}`}>
+                <TransitionLink href={`/projects/${next.slug}`} className="detail-next" style={toneOf(next)}>
                     <div>
                         <p>Next project</p>
                         <h2>{next.title}</h2>

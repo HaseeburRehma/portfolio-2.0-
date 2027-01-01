@@ -1,4 +1,4 @@
-import { PROJECTS, toneOf } from '@/lib/data';
+import { PROJECTS } from '@/lib/data';
 import Project from './Project';
 
 // A pinned index on the left, and a stack of cards on the right: each card stops at the
@@ -25,7 +25,7 @@ const ProjectList = () => {
             <ol className="work-stack">
                 {PROJECTS.map((project, index) => (
                     <li key={project.slug} id={`work-${project.slug}`}>
-                        <Project index={index} project={project} tone={toneOf(index)} />
+                        <Project index={index} project={project} />
                     </li>
                 ))}
             </ol>

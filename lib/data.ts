@@ -1,4 +1,5 @@
 import { IProject } from '@/types';
+import type { CSSProperties } from 'react';
 
 export const GENERAL_INFO = {
   // The address search engines should treat as the real one. Change it here when the domain changes.
@@ -59,6 +60,7 @@ export const PROJECTS: IProject[] = [
   {
     title: 'FixDone',
     slug: 'fixdone',
+    tone: ['#185efe', '#fff'],
     line: 'Lead-to-job platform for a German bathroom renovator',
     category: 'Web platform',
     techStack: ['Next.js', 'TypeScript', 'Supabase', 'OpenAI', 'Leaflet', 'Resend'],
@@ -78,6 +80,7 @@ export const PROJECTS: IProject[] = [
   {
     title: 'Energy Tools',
     slug: 'energy-tools',
+    tone: ['#8fc8fa', 'var(--ink)'],
     line: 'Three free browser tools built from my energy studies',
     category: 'Web app · open data',
     techStack: ['Next.js', 'React', 'TypeScript', 'Web Workers', 'Vitest', 'Vercel'],
@@ -97,6 +100,7 @@ export const PROJECTS: IProject[] = [
   {
     title: 'RLS Benchmark',
     slug: 'postgres-rls-benchmark',
+    tone: ['#ea6836', 'var(--ink)'],
     line: 'What does row-level security cost in a multi-tenant app?',
     category: 'Open source research',
     techStack: ['PostgreSQL', 'pgbench', 'SQL', 'Python'],
@@ -115,6 +119,7 @@ export const PROJECTS: IProject[] = [
   {
     title: 'Dentovilla Center',
     slug: 'dentovilla',
+    tone: ['#0b7d6c', '#fff'],
     line: 'Calm, editorial website for a dental clinic in Islamabad',
     category: 'Website',
     techStack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Motion', 'Lenis'],
@@ -134,6 +139,7 @@ export const PROJECTS: IProject[] = [
   {
     title: 'Research Bridge',
     slug: 'research-bridge',
+    tone: ['#4b62f0', '#fff'],
     line: 'Marketing site for a research-support service',
     category: 'Website',
     techStack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Motion'],
@@ -153,6 +159,7 @@ export const PROJECTS: IProject[] = [
   {
     title: 'Dev N Scale',
     slug: 'devnscale',
+    tone: ['#c0cc2c', 'var(--ink)'],
     line: 'IT agency website, built pixel-accurate from Figma',
     category: 'Website',
     techStack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Motion', 'Resend', 'Vitest'],
@@ -172,6 +179,7 @@ export const PROJECTS: IProject[] = [
   {
     title: 'Med Wear Fit',
     slug: 'medwearfit',
+    tone: ['#ae1f2c', '#fff'],
     line: 'Medical-wear brand in Pakistan (built at ALEV Digital)',
     category: 'E-commerce & POS',
     techStack: ['Laravel', 'PHP', 'Shopify', 'Zapier'],
@@ -190,6 +198,7 @@ export const PROJECTS: IProject[] = [
   {
     title: 'VoiceAi Transcriber',
     slug: 'voiceai',
+    tone: ['#22c55e', 'var(--ink)'],
     line: 'Speech-to-text tool built on OpenAI Whisper',
     category: 'AI tool',
     techStack: ['React', 'Node.js', 'TypeScript', 'OpenAI Whisper'],
@@ -208,6 +217,7 @@ export const PROJECTS: IProject[] = [
   {
     title: 'Peter Thomas Roth',
     slug: 'peter-thomas-roth',
+    tone: ['#cf2f75', '#fff'],
     line: 'Storefront work for a US skincare brand (at ENCS Networks)',
     category: 'E-commerce',
     techStack: ['Shopify', 'Liquid', 'JavaScript', 'CSS'],
@@ -226,6 +236,7 @@ export const PROJECTS: IProject[] = [
   {
     title: 'Gladiator Password Vault',
     slug: 'gladiator-password-vault',
+    tone: ['#54b8fe', 'var(--ink)'],
     line: 'Password vault web app (built at ENCS Networks)',
     category: 'Security app',
     techStack: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'shadcn/ui'],
@@ -243,6 +254,7 @@ export const PROJECTS: IProject[] = [
   {
     title: 'Alkabir Developer',
     slug: 'alkabir-developer',
+    tone: ['#54a486', 'var(--ink)'],
     line: 'Corporate website for a real-estate developer',
     category: 'Website',
     techStack: ['WordPress', 'PHP', 'Bootstrap', 'JavaScript'],
@@ -261,6 +273,7 @@ export const PROJECTS: IProject[] = [
   {
     title: '3D Model Simulation',
     slug: 'hand-tracking-opencv',
+    tone: ['#ea722c', 'var(--ink)'],
     line: 'Unity 3D scene controlled by real-time hand gestures',
     category: 'Final-year project',
     techStack: ['Python', 'OpenCV', 'MediaPipe', 'Unity', 'C#'],
@@ -278,10 +291,9 @@ export const PROJECTS: IProject[] = [
   },
 ];
 
-
-// Project colours, in the order they repeat: used by the cards and the project pages.
-const TONES = ['acid', 'candy', 'ultra', 'sun', 'cobalt', 'tang'];
-export const toneOf = (index: number) => `tone-${TONES[index % TONES.length]}`;
+// A project's own colours, for its card and its page.
+export const toneOf = ({ tone: [colour, text] }: IProject) =>
+  ({ '--tone': colour, '--on': text }) as CSSProperties;
 
 export const MY_EXPERIENCE = [
   {

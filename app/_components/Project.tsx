@@ -1,5 +1,6 @@
 import TransitionLink from '@/components/TransitionLink';
 import { ArrowUpRight } from '@/components/icons';
+import { toneOf } from '@/lib/data';
 import { IProject } from '@/types';
 import Image from 'next/image';
 import type { CSSProperties } from 'react';
@@ -7,15 +8,15 @@ import type { CSSProperties } from 'react';
 interface Props {
     index: number;
     project: IProject;
-    tone: string;
 }
 
-const Project = ({ index, project, tone }: Props) => {
+const Project = ({ index, project }: Props) => {
     return (
         <TransitionLink
             href={`/projects/${project.slug}`}
             data-cursor="open"
-            className={`work-card ${tone}`}
+            className="work-card"
+            style={toneOf(project)}
         >
             <p className="work-meta">
                 <span>{project.year}</span>
