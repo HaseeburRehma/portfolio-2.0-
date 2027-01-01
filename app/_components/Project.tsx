@@ -11,49 +11,44 @@ interface Props {
     tone: string;
 }
 
-// first sentence of the description, as the card's one line of text
-const firstSentence = (html: string) => plainText(html).split(/(?<=[.?!])\s/)[0];
+// the card's one line of text: the description up to its first full stop or list
+const firstLine = (html: string) =>
+    plainText(html).split(/(?<=[.?!])\s|(?<!\)):\s|,\splus\s/)[0].replace(/\.$/, '');
 
 const Project = ({ index, project, tone }: Props) => {
     return (
         <TransitionLink
             href={`/projects/${project.slug}`}
             data-cursor="open"
-            className={`work-card work-card--${tone} reveal`}
+            className={`work-card work-card--${tone}`}
         >
+            <p className="work-meta">
+                <span>{project.year}</span>
+                <span>{project.category}</span>
+            </p>
+
+            <div className="work-head">
+                <h3>{project.title}</h3>
+                <p>{firstLine(project.description)}</p>
+                <ArrowUpRight className="work-go" />
+            </div>
+
             {/* One tall image of the page. It rides from top to bottom and back while the
                 pointer is on the card; on phones it runs on its own. */}
-            <div className="work-shot">
-                <Image
-                    src={project.longThumbnail}
-                    alt={`${project.title} screenshot`}
-                    width={900}
-                    height={Math.round(562.5 * project.frames)}
-                    sizes="(max-width: 767px) 90vw, 55vw"
-                    style={{ '--frames': project.frames } as CSSProperties}
-                    className="page"
-                    loading={index === 0 ? 'eager' : 'lazy'}
-                />
+            <div className="work-panel">
+                <div className="work-shot">
+                    <Image
+                        src={project.longThumbnail}
+                        alt={`${project.title} screenshot`}
+                        width={1440}
+                        height={900 * project.frames}
+                        sizes="(max-width: 767px) 80vw, 50vw"
+                        style={{ '--frames': project.frames } as CSSProperties}
+                        className="page"
+                        loading={index === 0 ? 'eager' : 'lazy'}
+                    />
+                </div>
             </div>
-
-            <div className="work-body">
-                <p className="work-kicker">
-                    <span>{(index + 1).toString().padStart(2, '0')}</span>
-                    <span>{project.category}</span>
-                    <span>{project.year}</span>
-                </p>
-                <h3>{project.title}</h3>
-                <p className="work-line">{firstSentence(project.description)}</p>
-                <ul className="work-chips">
-                    {project.techStack.slice(0, 4).map((tech) => (
-                        <li key={tech}>{tech}</li>
-                    ))}
-                </ul>
-            </div>
-
-            <b className="work-go" aria-hidden="true">
-                <ArrowUpRight />
-            </b>
         </TransitionLink>
     );
 };

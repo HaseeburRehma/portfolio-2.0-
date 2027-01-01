@@ -164,6 +164,71 @@ const aboutStage = () => {
     };
 };
 
+// Projects: every card sticks at the same height. While the next one slides over it, the card
+// underneath shrinks and moves up, so the edges of the last few stay visible behind the front one.
+const projectStack = (moving: boolean) => {
+    const stack = document.querySelector<HTMLElement>('.work-stack');
+    if (!stack) return;
+    const items = gsap.utils.toArray<HTMLElement>('.work-stack > li');
+    const cards = items.map((item) => item.firstElementChild as HTMLElement);
+    const links = gsap.utils.toArray<HTMLAnchorElement>('.work-index a');
+    const last = items.length - 1;
+    const pinnedAt = () => parseFloat(getComputedStyle(items[0]).top);
+    let front = -1;
+
+    const render = (progress: number) => {
+        const position = progress * last;
+        if (moving) {
+            const top = pinnedAt();
+            cards.forEach((card, i) => {
+                // each further card adds a smaller step, so the pile never leaves the screen
+                const depth = 1 - 0.6 ** Math.max(position - i, 0);
+                gsap.set(card, { y: -0.9 * top * depth, scale: 1 - 0.075 * depth });
+            });
+        }
+        if (Math.round(position) === front) return;
+        front = Math.round(position);
+        links.forEach((link, i) => {
+            if (i === front) link.setAttribute('aria-current', 'true');
+            else link.removeAttribute('aria-current');
+        });
+    };
+
+    const trigger = ScrollTrigger.create({
+        trigger: stack,
+        start: () => `top ${pinnedAt()}px`,
+        end: () => `+=${stack.offsetHeight - items[0].offsetHeight}`,
+        onUpdate: (self) => render(self.progress),
+        onRefresh: (self) => render(self.progress),
+    });
+
+    const bringToFront = (i: number) =>
+        window.scrollTo({
+            top: trigger.start + ((trigger.end - trigger.start) * i) / last,
+            behavior: moving ? 'smooth' : 'auto',
+        });
+
+    const onClick = (e: MouseEvent) => {
+        const i = links.indexOf((e.target as Element).closest('a') as HTMLAnchorElement);
+        if (i < 0) return;
+        e.preventDefault();
+        bringToFront(i);
+    };
+    // a card reached with the Tab key may lie under the front one
+    const onFocus = (e: FocusEvent) => {
+        const i = cards.indexOf(e.target as HTMLElement);
+        if (i >= 0 && i !== front && cards[i].matches(':focus-visible')) bringToFront(i);
+    };
+    const index = document.querySelector<HTMLElement>('.work-index');
+    index?.addEventListener('click', onClick);
+    stack.addEventListener('focusin', onFocus);
+
+    return () => {
+        index?.removeEventListener('click', onClick);
+        stack.removeEventListener('focusin', onFocus);
+    };
+};
+
 const HomeMotion = () => {
     useGSAP(() => {
         const mm = gsap.matchMedia();
@@ -250,6 +315,8 @@ const HomeMotion = () => {
         });
 
         mm.add(`${MOTION} and (min-height: 540px)`, aboutStage);
+        mm.add(`${MOTION} and (min-height: 540px)`, () => projectStack(true));
+        mm.add('(prefers-reduced-motion: reduce) and (min-height: 540px)', () => projectStack(false));
 
         // stickers lean away from the pointer while the hero is on screen
         mm.add(`${MOTION} and (pointer: fine) and (min-width: 768px)`, () => {
