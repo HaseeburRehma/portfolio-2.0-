@@ -11,9 +11,10 @@ export interface IProject {
     techStack: string[];
     thumbnail: string;
     longThumbnail: string;
-    frames: number;
+    frames: number; // height of longThumbnail, in 1440 x 900 screens
     images: string[];
     slug: string;
+    line: string; // one short line for the project card
     category?: string;
     liveUrl?: string;
     sourceCode?: string;

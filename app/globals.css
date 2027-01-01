@@ -394,7 +394,7 @@ textarea.field { height: auto; min-height: 7.5rem; padding-block: 0.9rem; border
 /* Projects                                                            */
 /* ================================================================== */
 
-.work { --stack-top: 15svh; --card-height: min(82svh, 49vw); display: grid; grid-template-columns: 24vw 1fr; gap: 3vw; padding: 8vw 4vw 16vw; background: var(--lavender); color: var(--ink); }
+.work { --stack-top: 15svh; --card-height: min(82svh, max(40vw, 24rem)); display: grid; grid-template-columns: 24vw 1fr; gap: 3vw; padding: 8vw 4vw 16vw; background: var(--lavender); color: var(--ink); }
 .work-side { position: sticky; top: var(--stack-top); display: flex; flex-direction: column; justify-content: space-between; gap: 1.5rem; align-self: start; height: var(--card-height); }
 .work h2 { font-size: 5.9vw; line-height: 0.98; }
 .work-index { counter-reset: work; font-size: clamp(0.85rem, min(1.05vw, 2.1svh), 1.25rem); font-weight: 600; }
@@ -405,7 +405,7 @@ textarea.field { height: auto; min-height: 7.5rem; padding-block: 0.9rem; border
 .work-stack { display: grid; gap: 2.4vw; }
 .work-stack > li { height: var(--card-height); }
 @media (min-height: 540px) { .work-stack > li { position: sticky; top: var(--stack-top); } }
-/* one project: a coloured card with the page on a pale panel */
+/* one project: a coloured card with the page filling the rest of it */
 .work-card { --tone: var(--acid); --on: var(--ink); display: flex; flex-direction: column; height: 100%; padding: 1.25vw 1.5vw 1.5vw; border-radius: 2vw; background: var(--tone); color: var(--on); box-shadow: 0 -0.6vw 2.6vw #14072f38; transform-origin: 50% 0; }
 .work-card--candy { --tone: var(--candy); }
 .work-card--ultra { --tone: var(--ultra); --on: #fff; }
@@ -417,8 +417,7 @@ textarea.field { height: auto; min-height: 7.5rem; padding-block: 0.9rem; border
 .work-head h3 { font: 850 3.1vw/1 var(--font-geist); letter-spacing: -0.03em; }
 .work-head p { margin-top: 0.45em; font-size: clamp(0.9rem, 1.05vw, 1.25rem); font-weight: 550; line-height: 1.3; }
 .work-go { position: absolute; top: 50%; right: 0.4vw; width: 3vw; translate: 0 -50%; rotate: 45deg; transition: rotate 0.35s var(--ease-nav); }
-.work-panel { position: relative; flex: 1; min-height: 0; overflow: hidden; border-radius: 1.1vw; background: color-mix(in srgb, var(--tone) 24%, #fff); }
-.work-shot { container-type: size; position: absolute; inset: 2.4vw 12% 0; overflow: hidden; border: 2px solid var(--ink); border-bottom: 0; border-radius: 0.9vw 0.9vw 0 0; background: #fff; }
+.work-shot { container-type: size; position: relative; flex: 1; min-height: 0; overflow: hidden; border-radius: 1.1vw; }
 /* the tall page image rides up and down behind the frame: top to bottom, then back */
 .work-shot .page { position: absolute; top: 0; left: 0; width: 100%; height: auto; min-height: 100%; max-width: none; object-fit: cover; object-position: top; }
 @media (hover: hover) {
@@ -608,7 +607,7 @@ body:has(.faq) .cta::before { display: none; }
     .xp h2 { margin-bottom: 9vw; font-size: 14vw; }
     .xp-row { grid-template-columns: 1fr; gap: 0.6em; padding: 7vw 2vw; }
 
-    .work { --stack-top: 4.5rem; --card-height: calc(12rem + 52vw); display: block; padding: 14vw 5vw 30vw; }
+    .work { --stack-top: 4.5rem; --card-height: calc(8.2rem + 49vw); display: block; padding: 14vw 5vw 30vw; }
     .work-side { position: static; height: auto; }
     .work h2 { margin-bottom: 9vw; font-size: 14vw; text-align: center; }
     .work-index { display: none; }
@@ -617,8 +616,7 @@ body:has(.faq) .cta::before { display: none; }
     .work-head { padding: 0.9rem 2.6rem 1rem 0; }
     .work-head h3 { font-size: 1.75rem; }
     .work-go { right: 0; width: 1.8rem; }
-    .work-panel { border-radius: 1rem; }
-    .work-shot { inset: 1.1rem 7% 0; border-radius: 0.7rem 0.7rem 0 0; }
+    .work-shot { border-radius: 1rem; }
 
     .faq { padding-top: 24vw; }
     .faq h2 { font-size: 14vw; }
