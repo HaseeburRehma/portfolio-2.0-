@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation';
 import ProjectDetails from './_components/ProjectDetails';
 import JsonLd from '@/components/JsonLd';
-import { PROJECTS } from '@/lib/data';
+import { PROJECTS, toneOf } from '@/lib/data';
 import { plainText, projectSchema, shorten } from '@/lib/seo';
 import { Metadata } from 'next';
 
@@ -42,16 +42,25 @@ export const generateMetadata = async ({
 const Page = async ({ params }: { params: Promise<{ slug: string }> }) => {
     const { slug } = await params;
 
-    const project = PROJECTS.find((project) => project.slug === slug);
+    const index = PROJECTS.findIndex((project) => project.slug === slug);
 
-    if (!project) {
+    if (index < 0) {
         return notFound();
     }
+
+    const project = PROJECTS[index];
+    const nextIndex = (index + 1) % PROJECTS.length;
 
     return (
         <>
             <JsonLd data={projectSchema(project)} />
-            <ProjectDetails project={project} />
+            <ProjectDetails
+                key={slug}
+                project={project}
+                tone={toneOf(index)}
+                next={PROJECTS[nextIndex]}
+                nextTone={toneOf(nextIndex)}
+            />
         </>
     );
 };

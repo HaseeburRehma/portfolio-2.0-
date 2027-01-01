@@ -1,8 +1,5 @@
-import { PROJECTS } from '@/lib/data';
+import { PROJECTS, toneOf } from '@/lib/data';
 import Project from './Project';
-
-// Card colours, in the order they repeat down the stack.
-const TONES = ['acid', 'candy', 'ultra', 'sun', 'cobalt', 'tang'];
 
 // A pinned index on the left, and a stack of cards on the right: each card stops at the
 // same height and the next one slides over it (see projectStack in HomeMotion).
@@ -28,7 +25,7 @@ const ProjectList = () => {
             <ol className="work-stack">
                 {PROJECTS.map((project, index) => (
                     <li key={project.slug} id={`work-${project.slug}`}>
-                        <Project index={index} project={project} tone={TONES[index % TONES.length]} />
+                        <Project index={index} project={project} tone={toneOf(index)} />
                     </li>
                 ))}
             </ol>

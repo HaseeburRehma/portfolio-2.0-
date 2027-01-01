@@ -279,21 +279,28 @@ export const PROJECTS: IProject[] = [
 ];
 
 
+// Project colours, in the order they repeat: used by the cards and the project pages.
+const TONES = ['acid', 'candy', 'ultra', 'sun', 'cobalt', 'tang'];
+export const toneOf = (index: number) => `tone-${TONES[index % TONES.length]}`;
+
 export const MY_EXPERIENCE = [
   {
     title: 'WordPress & Front-End Developer',
     company: 'Digital To Design',
     duration: 'Feb 2026 - Present',
+    note: 'Websites from Figma and React Native apps, for clients in Germany and Austria.',
   },
   {
     title: 'Web Developer',
     company: 'ALEV Digital',
     duration: 'Jan 2025 - Jan 2026',
+    note: 'A phone system in the browser, and the point-of-sale portal of a medical-wear store.',
   },
   {
     title: 'Web Application Developer',
     company: 'ENCS Networks',
     duration: 'Mar 2024 - Dec 2024',
+    note: 'A real-time asset system and a password vault. Promoted within three months.',
   },
 ];
 

@@ -2,6 +2,7 @@
 import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/all';
+import Image from 'next/image';
 import { useRef, useState } from 'react';
 import { QUESTIONS } from '@/lib/data';
 
@@ -47,9 +48,7 @@ const ChatItem = ({ item }: { item: (typeof QUESTIONS)[number] }) => {
                 <div className="chat-answer-reveal">
                     <div className="chat-answer">{item.answer}</div>
                 </div>
-                <span aria-hidden="true" className="chat-avatar">
-                    HR
-                </span>
+                <Image src="/haseeb-portrait.webp" alt="" width={112} height={112} className="chat-avatar" />
             </div>
         </li>
     );
@@ -59,9 +58,7 @@ const Faq = () => {
     return (
         <section className="faq" id="faq" aria-labelledby="faq-title">
             <h2 id="faq-title" className="display title-reveal">
-                Questions
-                <br />
-                people ask
+                Questions people ask
             </h2>
             <ul>
                 {QUESTIONS.map((item) => (

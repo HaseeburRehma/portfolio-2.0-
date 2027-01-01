@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Github, Linkedin, Mail } from 'lucide-react';
+import { Github, Linkedin } from 'lucide-react';
 import { GENERAL_INFO, SOCIAL_LINKS } from '@/lib/data';
 import ConsentLink from './ConsentLink';
 import ContactButton from './ContactButton';
@@ -23,9 +23,7 @@ const Footer = () => {
         <>
             <section className="cta wave-bottom" id="contact" aria-labelledby="cta-title">
                 <h2 id="cta-title" className="display title-reveal">
-                    Have a
-                    <br />
-                    project
+                    Have a project
                     <br />
                     in mind?
                 </h2>
@@ -64,35 +62,26 @@ const Footer = () => {
 
                 <div className="footer-grid">
                     <div>
-                        <p className="text-lg font-extrabold">Haseeb Ur Rehman</p>
-                        <p className="mt-2 max-w-[22em] font-medium text-muted-foreground">
-                            Full-stack developer in Islamabad. Web and mobile, end to end.
-                        </p>
-                    </div>
-                    <div>
-                        <h3>Navigate</h3>
-                        <nav aria-label="Footer" className="footer-nav">
-                            {NAV.map((link) => (
-                                <Link href={link.url} key={link.name}>
-                                    {link.name}
-                                </Link>
-                            ))}
-                        </nav>
-                    </div>
-                    <div>
-                        <h3>Find me online</h3>
+                        <p className="footer-lead">Full-stack developer in Islamabad. Web and mobile, end to end.</p>
+                        <a href={`mailto:${GENERAL_INFO.email}`} className="footer-mail">
+                            {GENERAL_INFO.email}
+                        </a>
                         <div className="footer-social">
-                            <a href={url('github')} target="_blank" rel="noreferrer" aria-label="GitHub">
-                                <Github size={18} />
+                            <a href={url('github')} target="_blank" rel="noreferrer">
+                                <Github size={18} /> GitHub
                             </a>
-                            <a href={url('linkedin')} target="_blank" rel="noreferrer" aria-label="LinkedIn">
-                                <Linkedin size={18} color="#fff" />
-                            </a>
-                            <a href={`mailto:${GENERAL_INFO.email}`} aria-label="Email">
-                                <Mail size={18} color="#fff" />
+                            <a href={url('linkedin')} target="_blank" rel="noreferrer">
+                                <Linkedin size={18} /> LinkedIn
                             </a>
                         </div>
                     </div>
+                    <nav aria-label="Footer" className="footer-nav display">
+                        {NAV.map((link) => (
+                            <Link href={link.url} key={link.name}>
+                                {link.name}
+                            </Link>
+                        ))}
+                    </nav>
                 </div>
 
                 <div className="footer-base">

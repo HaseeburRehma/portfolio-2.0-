@@ -12,15 +12,15 @@ const STICKERS = [
 // Commit dots on the two lines of the graph (viewBox units). HomeMotion pops each one
 // as the line reaches it, and brings a sticker in with it.
 const NODES = [
-    [150, 100],
-    [340, 188],
-    [520, 276],
-    [560, 160],
-    [740, 364],
-    [840, 44],
-    [1000, 452],
-    [1130, 132],
-    [1300, 452],
+    [150, 70],
+    [340, 166],
+    [520, 262],
+    [560, 146],
+    [740, 262],
+    [840, 30],
+    [1000, 262],
+    [1130, 120],
+    [1300, 262],
 ];
 
 const order = (i: number) => ({ '--i': i }) as CSSProperties;
@@ -36,22 +36,21 @@ const Banner = () => {
                         </span>
                     </span>
                     <span className="hero-line" aria-hidden="true">
-                        <span style={order(1)}>people use</span>
-                    </span>
-                    <span className="hero-line" aria-hidden="true">
-                        <span style={order(2)}>every day.</span>
+                        <span style={order(1)}>
+                            people use <b className="font-normal">every day.</b>
+                        </span>
                     </span>
                 </h1>
 
-                {/* a commit graph drawn over the headline: main line, one branch */}
-                <svg className="hero-graph" viewBox="0 0 1440 530" aria-hidden="true">
+                {/* a commit graph drawn over the headline: main line, and a branch that merges back */}
+                <svg className="hero-graph" viewBox="0 0 1440 314" aria-hidden="true">
                     <path
                         className="line-main"
-                        d="M-20 100H300q40 0 40 40v96q0 40 40 40h320q40 0 40 40v96q0 40 40 40h680"
+                        d="M-20 70H300q40 0 40 40v112q0 40 40 40H1480"
                     />
                     <path
                         className="line-branch"
-                        d="M520 276q40 0 40-40V84q0-40 40-40h490q40 0 40 40v48"
+                        d="M520 262q40 0 40-40V70q0-40 40-40h490q40 0 40 40v152q0 40 40 40"
                     />
                     {NODES.map(([cx, cy], i) => (
                         <circle key={i} cx={cx} cy={cy} r="11" />

@@ -23,9 +23,8 @@ const AboutMe = () => {
         <section className="about" id="about-me" aria-labelledby="about-title">
             <div className="about-stage">
                 <div className="about-copy">
-                    <p>About me</p>
                     <h2 id="about-title" className="display">
-                        I care about the database as much as the interface.
+                        <span>I care about the database</span> <span>as much as the interface.</span>
                     </h2>
                     <div>
                         <p>

@@ -35,7 +35,8 @@ const Signpost = () => {
                         {STEPS.map((step, i) => (
                             <article key={step.title}>
                                 <h3>
-                                    {String(i + 1).padStart(2, '0')} / {step.title}
+                                    <span>{i + 1}</span>
+                                    {step.title}
                                 </h3>
                                 <p>{step.text}</p>
                                 <strong>{step.proof}</strong>

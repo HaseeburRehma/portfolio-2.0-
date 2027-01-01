@@ -5,9 +5,9 @@ import ContactButton from './ContactButton';
 import { ArrowUpRight } from './icons';
 
 const GOALS = [
-    { need: NEEDS[0], cta: 'build my website', face: '✹' },
-    { need: NEEDS[1], cta: 'build my web app', face: '✿' },
-    { need: NEEDS[2], cta: 'build my mobile app', face: '✸' },
+    { need: NEEDS[0], name: 'Website', cta: 'build my website', face: '✹' },
+    { need: NEEDS[1], name: 'Web app', cta: 'build my web app', face: '✿' },
+    { need: NEEDS[2], name: 'Mobile app', cta: 'build my mobile app', face: '✸' },
 ];
 
 // Three round badges: pick what you need, and the form opens with it filled in.
@@ -17,11 +17,8 @@ const Planner = () => {
     return (
         <section id="planner" aria-labelledby="planner-title">
             <h2 id="planner-title" className="display title-reveal">
-                What do you
-                <br />
-                need built?
+                What do you need built?
             </h2>
-            <p>Pick one.</p>
             <div role="group" aria-label="Project type">
                 {GOALS.map((goal, i) => (
                     <button
@@ -45,9 +42,11 @@ const Planner = () => {
                                 </text>
                             </svg>
                             <b aria-hidden="true">{goal.face}</b>
-                            <span className="sr-only">{goal.need}</span>
                         </span>
-                        <i aria-hidden="true">{picked === i ? '✴' : ''}</i>
+                        <strong>
+                            <i aria-hidden="true">{picked === i ? '✴' : ''}</i>
+                            {goal.name}
+                        </strong>
                     </button>
                 ))}
             </div>

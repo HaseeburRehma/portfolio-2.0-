@@ -15,7 +15,7 @@ const Project = ({ index, project, tone }: Props) => {
         <TransitionLink
             href={`/projects/${project.slug}`}
             data-cursor="open"
-            className={`work-card work-card--${tone}`}
+            className={`work-card ${tone}`}
         >
             <p className="work-meta">
                 <span>{project.year}</span>

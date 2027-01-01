@@ -33,7 +33,7 @@ const heroGraph = () => {
     if (!graph || !main || !branch || !head) return;
 
     const DRAW = 5.2; // seconds for the main line
-    const BRANCH = 1.6;
+    const BRANCH = 2.1;
     const mainLength = main.getTotalLength();
     const branchLength = branch.getTotalLength();
     const state = { progress: 0, lift: 0 };
@@ -270,7 +270,7 @@ const HomeMotion = () => {
                     {
                         yPercent: () =>
                             middle
-                                ? innerWidth < 480 ? -30 : innerWidth < 1024 ? -40 : -50
+                                ? innerWidth < 1024 ? -12 : -18
                                 : innerWidth < 1024 ? 0 : i === 0 ? 55 : 50,
                         rotationY: 0,
                         transformPerspective: 1600,

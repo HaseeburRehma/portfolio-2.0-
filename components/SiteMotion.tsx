@@ -60,8 +60,17 @@ const SiteMotion = () => {
                 .forEach((el) => observer?.observe(el));
         }
 
+        // the dock steps aside for the footer
+        const dock = document.querySelector('.dock');
+        const footer = document.querySelector('.footer-grid');
+        const atFooter = new IntersectionObserver(([entry]) => {
+            dock?.toggleAttribute('data-away', entry.isIntersecting);
+        });
+        if (footer) atFooter.observe(footer);
+
         return () => {
             window.clearTimeout(refresh);
+            atFooter.disconnect();
             observer?.disconnect();
         };
     }, [pathname]);
