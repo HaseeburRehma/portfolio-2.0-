@@ -547,6 +547,13 @@ body:has(.detail-hero) .site-header nav::before { border-color: transparent; bac
 .detail-facts { grid-column: 2; display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 1.5rem 2vw; padding-top: 1.6vw; border-top: 2px solid var(--ink); font-size: clamp(1rem, 1.35vw, 1.7rem); }
 .detail-facts dt { color: var(--ink-soft); font-weight: 600; }
 .detail-facts dd { font-weight: 850; }
+.detail-results { width: 100%; margin-bottom: 3vw; font-size: clamp(1rem, 1.35vw, 1.7rem); font-variant-numeric: tabular-nums; }
+.detail-results caption { padding-bottom: 1em; font-weight: 650; text-align: left; }
+.detail-results :is(th, td) { padding: 0.75em 0 0.75em 1.5em; border-top: 2px solid var(--ink); font-weight: 850; text-align: right; }
+.detail-results :is(th, td):first-child { padding-left: 0; font-weight: 600; text-align: left; overflow-wrap: anywhere; }
+.detail-results thead th { color: var(--ink-soft); font-weight: 600; }
+.detail-results td { white-space: nowrap; }
+.detail-method { padding-top: 1.3vw; border-top: 2px solid var(--ink); color: var(--ink-soft); font-size: clamp(1rem, 1.25vw, 1.5rem); font-weight: 600; }
 .detail-work li { padding: 1.3vw 0; border-top: 2px solid var(--ink); font-size: clamp(1.1rem, 1.6vw, 2rem); font-weight: 650; line-height: 1.32; }
 .detail-tech { display: flex; flex-wrap: wrap; gap: 0.45em; padding-top: 2vw; border-top: 2px solid var(--ink); font-size: clamp(1rem, 1.3vw, 1.6rem); font-weight: 750; }
 .detail-tech li { padding: 0.5em 1.05em; border-radius: 99px; background: var(--ink); color: #fff; }
@@ -723,6 +730,10 @@ body:has(.detail-hero) .site-header nav::before { border-color: transparent; bac
     .detail-text h2 { font-size: 16vw; }
     .detail-facts { grid-column: 1; grid-template-columns: 1fr; gap: 0.9rem; padding-top: 1.2rem; }
     .detail-facts div { display: grid; grid-template-columns: 5.5rem 1fr; }
+    .detail-results { margin-bottom: 2rem; font-size: 0.9rem; }
+    .detail-results :is(th, td) { padding: 0.9em 0 0.9em 0.8em; }
+    .detail-results thead th { max-width: 6.5rem; }
+    .detail-method { padding-top: 1rem; }
     .detail-work li { padding: 1rem 0; }
     .detail-tech { padding-top: 1.3rem; }
     .detail-next { grid-template-columns: 1fr; gap: 1.4rem; height: auto; margin-top: 18vw; padding: 1.3rem 1.3rem 0; border-radius: 1.6rem; }

@@ -76,7 +76,7 @@ const Banner = () => {
 
             <div className="hero-foot">
                 <p>
-                    I&apos;m Haseeb, a full-stack developer. I take web and mobile products from the
+                    I&apos;m Haseeb Ur Rehman, a full-stack developer. I take web and mobile products from the
                     first schema to the App Store.
                 </p>
                 <p className="hero-status">Open to remote work</p>

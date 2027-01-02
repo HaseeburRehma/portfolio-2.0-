@@ -129,6 +129,42 @@ const ProjectDetails = ({ project, next }: Props) => {
                     </dl>
                 </div>
 
+                {project.results && (
+                    <div className="detail-text">
+                        <h2 className="display title-reveal">{project.results.title}</h2>
+                        <div>
+                            <table className="detail-results">
+                                <caption>{project.results.caption}</caption>
+                                <thead>
+                                    <tr>
+                                        {project.results.columns.map((name) => (
+                                            <th key={name} scope="col">
+                                                {name}
+                                            </th>
+                                        ))}
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {project.results.rows.map(([name, ...times]) => (
+                                        <tr key={name}>
+                                            <th scope="row">{name}</th>
+                                            {times.map((time, i) => (
+                                                <td key={i}>{time}</td>
+                                            ))}
+                                        </tr>
+                                    ))}
+                                </tbody>
+                            </table>
+                            <ul className="detail-work">
+                                {project.results.lessons.map((line) => (
+                                    <li key={line}>{line}</li>
+                                ))}
+                            </ul>
+                            <p className="detail-method">{project.results.method}</p>
+                        </div>
+                    </div>
+                )}
+
                 <div className="detail-text">
                     <h2 className="display title-reveal">What I did</h2>
                     <div>

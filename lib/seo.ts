@@ -1,4 +1,4 @@
-import { GENERAL_INFO, MY_STACK, QUESTIONS, SOCIAL_LINKS } from './data';
+import { GENERAL_INFO, MY_EXPERIENCE, MY_STACK, PROJECTS, QUESTIONS, SOCIAL_LINKS } from './data';
 import { IProject } from '@/types';
 
 // Project texts carry a little HTML; search results need plain text.
@@ -18,6 +18,10 @@ const person = {
     url: GENERAL_INFO.siteUrl,
     image: `${GENERAL_INFO.siteUrl}/haseeb-portrait.webp`,
     jobTitle: GENERAL_INFO.role,
+    description:
+        'Full-stack developer in Islamabad, Pakistan. Builds websites, web apps and mobile apps with Next.js, React Native, Node.js and PostgreSQL.',
+    worksFor: { '@type': 'Organization', name: MY_EXPERIENCE[0].company },
+    alumniOf: { '@type': 'CollegeOrUniversity', name: 'Institute of Space Technology, Islamabad' },
     email: `mailto:${GENERAL_INFO.email}`,
     address: { '@type': 'PostalAddress', addressLocality: 'Islamabad', addressCountry: 'PK' },
     sameAs: SOCIAL_LINKS.filter((link) => link.name !== 'Old Version').map((link) => link.url),
@@ -41,7 +45,19 @@ export const homeSchema = {
             '@type': 'ProfilePage',
             '@id': `${GENERAL_INFO.siteUrl}/#profile`,
             url: GENERAL_INFO.siteUrl,
+            dateModified: GENERAL_INFO.updated,
             mainEntity: { '@id': person['@id'] },
+        },
+        {
+            '@type': 'ItemList',
+            '@id': `${GENERAL_INFO.siteUrl}/#projects`,
+            name: `Projects by ${GENERAL_INFO.name}`,
+            itemListElement: PROJECTS.map((project, i) => ({
+                '@type': 'ListItem',
+                position: i + 1,
+                name: project.title,
+                url: `${GENERAL_INFO.siteUrl}/projects/${project.slug}`,
+            })),
         },
         {
             '@type': 'FAQPage',
@@ -62,7 +78,7 @@ export const projectSchema = (project: IProject) => {
         '@context': 'https://schema.org',
         '@graph': [
             {
-                '@type': 'CreativeWork',
+                '@type': project.sourceCode ? 'SoftwareSourceCode' : 'CreativeWork',
                 '@id': `${url}#work`,
                 name: project.title,
                 url,
@@ -70,7 +86,13 @@ export const projectSchema = (project: IProject) => {
                 dateCreated: String(project.year),
                 keywords: project.techStack.join(', '),
                 image: `${GENERAL_INFO.siteUrl}${project.thumbnail}`,
-                author: { '@id': person['@id'], '@type': 'Person', name: GENERAL_INFO.name },
+                author: {
+                    '@id': person['@id'],
+                    '@type': 'Person',
+                    name: GENERAL_INFO.name,
+                    url: GENERAL_INFO.siteUrl,
+                },
+                ...(project.sourceCode ? { codeRepository: project.sourceCode } : {}),
                 ...(project.liveUrl ? { sameAs: project.liveUrl } : {}),
             },
             {

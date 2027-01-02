@@ -18,9 +18,11 @@ export const generateMetadata = async ({
     const project = PROJECTS.find((project) => project.slug === slug);
     if (!project) return {};
 
-    const title = `${project.title}: ${project.category ?? 'project'} with ${project.techStack
-        .slice(0, 3)
-        .join(', ')}`;
+    const title =
+        project.searchTitle ??
+        `${project.title}: ${project.category ?? 'project'} with ${project.techStack
+            .slice(0, 3)
+            .join(', ')}`;
     const description = shorten(plainText(project.description));
     const path = `/projects/${project.slug}`;
 
